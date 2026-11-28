@@ -1,0 +1,12 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const C=require('./certificate.js');
+const good={id:'1',name:'Pessoa Fictícia',course:'Curso',date:'2026-11-20',hours:8};
+test('aceita registro válido',()=>assert.deepEqual(C.validate(C.load([good])[0]),[]));
+test('rejeita data inexistente',()=>assert.equal(C.validDate('2026-02-30'),false));
+test('aceita dia bissexto válido',()=>assert.equal(C.validDate('2024-02-29'),true));
+test('rejeita horas vazias, negativas e excessivas',()=>{for(const hours of ['',0,-1,1001,Infinity])assert.ok(C.validate({...good,hours}).length);});
+test('rejeita identificador duplicado',()=>assert.throws(()=>C.load([good,good]),/duplicado/));
+test('rejeita coleção vazia',()=>assert.throws(()=>C.load([]))); 
+test('aplicação em lote respeita seleção e preserva originais',()=>{const rows=C.load([good,{...good,id:'2'}]);const out=C.applyBatch(rows,new Set(['1']),{hours:'12',course:'',date:'2026-11-25'});assert.equal(out[0].hours,12);assert.equal(out[0].course,'Curso');assert.equal(out[1].hours,8);assert.equal(rows[0].hours,8);});
+test('bloqueia emissão inválida',()=>assert.throws(()=>C.prepare([{...good,hours:''}],new Set(['1'])),/Revise/));
+test('não gera certificado sem seleção',()=>assert.throws(()=>C.prepare([good],new Set()),/Selecione/));
+test('emite apenas selecionados e formata a data',()=>{const result=C.prepare([good,{...good,id:'2'}],new Set(['2']));assert.equal(result.length,1);assert.equal(result[0].id,'2');assert.equal(C.formatDate(result[0].date),'20/11/2026');});

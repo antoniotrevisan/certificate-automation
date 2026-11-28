@@ -1,0 +1,8 @@
+.env
+.env.*
+node_modules/
+participantes.json
+certificados-demonstracao.json
+*.pdf
+.DS_Store
+Thumbs.db
