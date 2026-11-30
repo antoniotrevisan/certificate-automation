@@ -8,6 +8,12 @@ Demonstração independente de uma solução de automação administrativa para 
 
 A emissão manual exige conferir informações de participantes, preencher campos repetidos e preparar documentos individualmente. A solução busca centralizar essas etapas, reduzir retrabalho e diminuir o risco de erros de preenchimento.
 
+## Interface do sistema corporativo
+
+![Interface de emissão de certificados](emissao-certificados.png)
+
+*Captura da aplicação corporativa que motivou o projeto, com os logotipos ocultados.*
+
 ## Demonstração local
 
 1. Baixe ou clone o repositório e mantenha os arquivos juntos na mesma pasta.
@@ -64,10 +70,6 @@ Utilizei IA como apoio para estruturar a solução, explorar alternativas de aut
 - Aplicar dados em lote sem modificar participantes não selecionados.
 - Manter o layout de impressão separado da interface operacional.
 - Integrar dados de planilhas sem expor informações corporativas.
-
-## Impacto e minha participação
-
-O projeto foi motivado pela necessidade de simplificar a emissão de certificados e reduzir atividades repetitivas. Minha atuação envolveu o desenvolvimento de uma solução baseada nas necessidades do processo, com apoio de IA e tecnologias do Google Workspace. Não apresento ganhos quantitativos de produtividade sem uma medição verificável.
 
 ## Testes
 
